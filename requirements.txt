@@ -1,0 +1,1 @@
+hidapi==0.14.0.post4     # USB HID access on Windows (import hid); bundled into the .exe

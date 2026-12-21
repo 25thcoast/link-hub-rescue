@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+.venv/
+LINK-Hub-Rescue-data/
+# Corsair's firmware is never committed (developer copies for the tests live here)
+fw_cache_dev/
+*.bin
+*.zip

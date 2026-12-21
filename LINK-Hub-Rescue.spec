@@ -19,7 +19,7 @@ vinfo = VSVersionInfo(
         VarFileInfo([VarStruct("Translation", [1033, 1200])])])
 
 a = Analysis(["run_hubrescue.py"], pathex=["."], hiddenimports=["hid"],
-             excludes=["pytest", "unittest", "pydoc", "email", "http.server", "xmlrpc", "sqlite3", "lib2to3",
+             excludes=["pytest", "unittest", "pydoc", "http.server", "xmlrpc", "sqlite3", "lib2to3",
                        "multiprocessing", "asyncio", "numpy"],
              noarchive=False)
 pyz = PYZ(a.pure)

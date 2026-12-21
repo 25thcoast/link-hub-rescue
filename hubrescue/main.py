@@ -48,10 +48,30 @@ def main(argv=None) -> int:
     ap.add_argument("--simulate", nargs="?", const="fault18", metavar="SCENARIO",
                     help="use simulated hubs (no USB). Scenarios: see hubrescue/simulator.py")
     ap.add_argument("--self-test", action="store_true", help="run the offline self-test and exit")
+    ap.add_argument("--fetch-firmware", action="store_true",
+                    help="download Corsair's official firmware for both layouts, verify it and exit (checks the download works)")
     ap.add_argument("--data-dir", help="folder for logs, firmware cache and the journal")
     ap.add_argument("--version", action="version", version=f"LINK Hub Rescue {__version__}")
     a = ap.parse_args(argv)
     data_dir = a.data_dir or default_data_dir()
+    if a.fetch_firmware:
+        from . import firmware as F
+        lines, ok = [], True
+        os.makedirs(os.path.join(data_dir, "firmware"), exist_ok=True)
+        for lay in F.LAYOUTS.values():
+            try:
+                stock = F.download(lay)
+                F.build_images(lay, stock)
+                lines.append(f"PASS   {lay.entry}: downloaded from Corsair, official SHA-512 verified, repair image rebuilt ({len(stock)} bytes)")
+            except Exception as e:
+                ok = False
+                lines.append(f"FAIL   {lay.entry}: {type(e).__name__}: {e}")
+        text = "\n".join(lines)
+        with open(os.path.join(data_dir, "fetch-firmware.txt"), "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+        if sys.stdout:
+            print(text)
+        return 0 if ok else 1
     if a.self_test:
         from . import selftest
         lines = []

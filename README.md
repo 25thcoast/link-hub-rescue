@@ -7,6 +7,12 @@ A small Windows program that finds Corsair iCUE LINK System Hubs (USB `1B1C:0C3F
 ![Main window](docs/screenshot-main.png)
 *The main window in simulation mode (`--simulate`): a simulated hub with the known fault.*
 
+## Is this your problem?
+
+Search terms people use for it: *bricked iCUE LINK System Hub*, *iCUE hub not detected*, *iCUE LINK hub stuck in standalone mode*, *iCUE LINK hub HardwareError 7*, *CL-9011110 not working*, *"Cco set host controled -122"*, *"FAILED_TO_READ_EXPECTED_DEVICES"*, *iCUE LINK hub factory reset fails*, *iCUE LINK hub firmware update fails*.
+
+If iCUE shows the hub as "Standalone" or keeps saying it cannot take control, and the fans and pump only run at their defaults, read on: the diagnosis below is read-only and tells you in a minute whether this is the fault.
+
 ## What it fixes
 
 One fault only: the hub fails during its own start-up with

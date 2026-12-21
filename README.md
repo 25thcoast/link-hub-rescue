@@ -5,7 +5,7 @@
 A small Windows program that finds Corsair iCUE LINK System Hubs (USB `1B1C:0C3F`), tells you whether a hub has one specific, known fault, and if it does, repairs it with a guided, step-by-step flow.
 
 ![Main window](docs/screenshot-main.png)
-*(screenshot placeholder)*
+*The main window in simulation mode (`--simulate`): a simulated hub with the known fault.*
 
 ## What it fixes
 
@@ -80,7 +80,7 @@ LINK devices connect with the short LINK cable (the flat cable with identical pl
 5. Afterwards: shut down, switch the PSU off for 10 s, start again, and check fans, pump and lighting before trusting the hub with cooling.
 
 ![Repair dialog](docs/screenshot-repair.png)
-*(screenshot placeholder)*
+*The main window in simulation mode (`--simulate`): a simulated hub with the known fault.*
 
 **Save report…** writes the full log (every byte sent and received) to a text file you can send to the maintainer.
 
